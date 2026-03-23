@@ -1,6 +1,7 @@
 import React from 'react';
 import './ToDoList.css';
 import EditTaskForm from './EditTaskForm';
+import StatusButton from './StatusButton';
 
 const ToDoList = ({ tasks, onDeleteTask, onEditTask }) => {
   if (tasks.length === 0) {
@@ -24,6 +25,9 @@ const ToDoList = ({ tasks, onDeleteTask, onEditTask }) => {
               <button className="edit-btn" onClick={() => onEditTask(index)}>
                 Edit
               </button>
+              <StatusButton status={task.status} onClick={() => {
+                task.status = !task.status;
+              }} />
             </div>
             <p className="todo-description">{task.description}</p>
             <p className="todo-assigned">Assigned to: {task.assignedTo || 'Unassigned'}</p>
